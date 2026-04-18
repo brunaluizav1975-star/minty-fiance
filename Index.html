@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minty Finance — eBook</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;0,800;1,700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose:       #e07b7b;
+    --rose-light: #f5d5d5;
+    --rose-dark:  #c45c5c;
+    --blush:      #fdf0f0;
+    --blush2:     #fae8e8;
+    --green:      #6bcf9a;
+    --green-light:#d4f5e4;
+    --green-dark: #3a9e6b;
+    --cream:      #fdf8f4;
+    --warm:       #faf4ef;
+    --text:       #2d2020;
+    --muted:      #9a7a7a;
+    --white:      #ffffff;
+    --c-saude:       #e07b7b;
+    --c-alimentacao: #f4a96a;
+    --c-lazer:       #6ecece;
+    --c-transporte:  #d4c84a;
+    --c-educacao:    #6b9fe0;
+    --c-investimento:#a57ad4;
+    --c-outros:      #b0b0b0;
+    --c-salario:     #6bcf9a;
+    --c-poupanca:    #82b4e8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    font-family:'Nunito', sans-serif;
+    background:#f0e8e8;
+    color:var(--text);
+    font-size:16px;
+    line-height:1.6;
+  }
+
+  /* NAV */
+  .nav {
+    position:fixed; top:20px; left:50%; transform:translateX(-50%);
+    z-index:100; display:flex; gap:7px;
+    background:rgba(255,255,255,0.92); backdrop-filter:blur(12px);
+    border:1px solid rgba(224,123,123,0.2); padding:9px 16px;
+    border-radius:40px; box-shadow:0 4px 20px rgba(224,123,123,0.12);
+  }
+  .nav-dot {
+    width:8px; height:8px; border-radius:50%;
+    background:#e0cece; cursor:pointer; transition:all .3s; border:none;
+  }
+  .nav-dot.active, .nav-dot:hover { background:var(--rose); transform:scale(1.35); }
+
+  /* PAGE */
+  .page {
+    width:100%; min-height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    padding:88px 24px 64px; position:relative; overflow:hidden;
+  }
+  .page-inner { max-width:720px; width:100%; position:relative; z-index:2; }
+  .page-number {
+    position:absolute; bottom:28px; right:36px;
+    font-size:12px; font-weight:700; letter-spacing:.15em;
+    color:var(--muted); opacity:.5;
+  }
+
+  /* SHARED */
+  .section-label {
+    font-size:11px; font-weight:800; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--rose); margin-bottom:18px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .section-label::before {
+    content:''; display:inline-block; width:20px; height:2px;
+    background:var(--rose); border-radius:2px;
+  }
+  .section-title {
+    font-family:'Playfair Display', serif;
+    font-size:clamp(30px, 5.5vw, 50px);
+    line-height:1.1; color:var(--text); margin-bottom:26px; letter-spacing:-.01em;
+  }
+  .section-title em { font-style:italic; color:var(--rose-dark); }
+  .section-title.light { color:var(--white); }
+  .section-title.light em { color:var(--rose-light); }
+  .body-text { font-size:16px; font-weight:400; color:#6b4a4a; line-height:1.8; max-width:580px; }
+  .body-text strong { font-weight:700; color:var(--text); }
+  .highlight-box {
+    background:var(--white); border-left:4px solid var(--rose);
+    border-radius:0 16px 16px 0; padding:22px 26px; margin-top:28px;
+    font-size:16px; font-weight:600; color:var(--text); line-height:1.65;
+    box-shadow:0 4px 20px rgba(224,123,123,0.1);
+  }
+
+  /* PAGE 1 — CAPA */
+  #page-1 { background:var(--white); flex-direction:column; text-align:center; }
+  .capa-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 0%, rgba(224,123,123,0.11) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 50% at 90% 90%, rgba(107,207,154,0.09) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 8% 80%, rgba(244,169,106,0.07) 0%, transparent 60%);
+  }
+  .capa-dots {
+    position:absolute; inset:0;
+    background-image:radial-gradient(circle, rgba(224,123,123,0.07) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  .cat-icon {
+    width:80px; height:80px; background:#fde8d8; border-radius:22px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:38px; margin:0 auto 32px;
+    box-shadow:0 8px 24px rgba(224,123,123,0.14);
+  }
+  .capa-tag {
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--rose-dark); background:var(--rose-light);
+    padding:6px 18px; border-radius:20px; margin-bottom:28px;
+  }
+  .capa-title {
+    font-family:'Playfair Display', serif;
+    font-size:clamp(56px, 14vw, 118px);
+    color:var(--text); line-height:.88; letter-spacing:-.03em;
+  }
+  .capa-title span { color:var(--rose); font-style:italic; }
+  .capa-divider { width:48px; height:3px; background:var(--rose); border-radius:2px; margin:28px auto; opacity:.6; }
+  .capa-subtitle { font-size:18px; font-weight:400; color:var(--muted); max-width:400px; margin:0 auto; line-height:1.65; }
+  .capa-footer { margin-top:52px; font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#d0b0b0; }
+
+  /* PAGE 2 — BOAS-VINDAS */
+  #page-2 { background:var(--cream); }
+
+  /* PAGE 3 — PROBLEMA */
+  #page-3 { background:var(--blush); }
+  .pain-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px; }
+  .pain-card {
+    background:var(--white); border-radius:20px; padding:24px 20px;
+    border:1.5px solid rgba(224,123,123,0.1); transition:transform .2s, box-shadow .2s;
+  }
+  .pain-card:hover { transform:translateY(-4px); box-shadow:0 8px 24px rgba(224,123,123,0.12); }
+  .pain-emoji { font-size:26px; margin-bottom:10px; display:block; }
+  .pain-card h3 { font-size:15px; font-weight:700; color:var(--text); margin-bottom:5px; }
+  .pain-card p { font-size:14px; color:var(--muted); line-height:1.55; }
+
+  /* PAGE 4 — VISÃO */
+  #page-4 { background:var(--text); }
+  #page-4 .section-label { color:var(--rose-light); }
+  #page-4 .section-label::before { background:var(--rose-light); }
+  .modules-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:32px; }
+  .module-card {
+    background:rgba(255,255,255,0.06); border:1px solid rgba(224,123,123,0.18);
+    border-radius:20px; padding:26px 22px; transition:background .3s;
+  }
+  .module-card:hover { background:rgba(224,123,123,0.1); }
+  .module-icon {
+    width:44px; height:44px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:20px; margin-bottom:14px;
+  }
+  .module-card h3 { font-size:16px; font-weight:700; color:var(--white); margin-bottom:6px; }
+  .module-card p { font-size:14px; color:rgba(255,255,255,0.42); line-height:1.6; }
+
+  /* PAGE 5 — COMO COMEÇAR */
+  #page-5 { background:var(--warm); }
+  .steps-list { margin-top:32px; display:flex; flex-direction:column; }
+  .step-item {
+    display:flex; align-items:flex-start; gap:18px;
+    padding:20px 0; border-bottom:1.5px solid rgba(224,123,123,0.1);
+  }
+  .step-item:last-child { border-bottom:none; }
+  .step-num {
+    flex-shrink:0; width:40px; height:40px; background:var(--rose);
+    color:var(--white); border-radius:13px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display', serif; font-size:17px; font-weight:700; margin-top:2px;
+  }
+  .step-content h3 { font-size:15px; font-weight:700; color:var(--text); margin-bottom:3px; }
+  .step-content p { font-size:14px; color:#9a6060; line-height:1.55; }
+
+  /* PAGE 6 — LANÇAMENTOS */
+  #page-6 { background:var(--white); }
+  .fields-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:28px; }
+  .field-card { background:var(--blush); border-radius:16px; padding:20px 18px; border-left:3px solid var(--rose); }
+  .field-card h3 { font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--rose-dark); margin-bottom:7px; }
+  .field-card p { font-size:14px; color:#7a5050; line-height:1.55; }
+  .cat-pills { display:flex; flex-wrap:wrap; gap:7px; margin-top:22px; }
+  .cat-pill { font-size:13px; font-weight:700; padding:6px 13px; border-radius:20px; color:var(--white); }
+  .mockup-row {
+    margin-top:20px; background:var(--text); border-radius:16px;
+    padding:16px 20px; display:flex; gap:9px; align-items:center; flex-wrap:wrap;
+  }
+  .mockup-field { flex:1; min-width:90px; background:rgba(255,255,255,0.07); border-radius:10px; padding:10px 12px; }
+  .mockup-field span { display:block; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--rose-light); margin-bottom:3px; }
+  .mockup-field p { font-size:13px; color:rgba(255,255,255,0.6); }
+
+  /* PAGE 7 — GRÁFICO */
+  #page-7 { background:var(--cream); }
+  .donut-section { margin-top:32px; display:grid; grid-template-columns:auto 1fr; gap:32px; align-items:center; }
+  .donut-wrap { position:relative; width:190px; height:190px; flex-shrink:0; }
+  .donut-wrap svg { width:100%; height:100%; transform:rotate(-90deg); }
+  .donut-center {
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  }
+  .donut-center .total-lbl { font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .donut-center .total-val { font-family:'Playfair Display', serif; font-size:20px; color:var(--text); font-weight:700; }
+  .legend-grid { display:flex; flex-direction:column; gap:9px; }
+  .legend-row { display:flex; align-items:center; gap:9px; font-size:14px; color:#6b4a4a; }
+  .legend-dot { width:11px; height:11px; border-radius:4px; flex-shrink:0; }
+  .legend-row span:last-child { margin-left:auto; font-weight:700; color:var(--text); font-size:13px; }
+  .chart-note {
+    margin-top:24px; background:var(--blush); border-radius:16px;
+    padding:16px 20px; font-size:14px; color:#9a6060; line-height:1.65;
+  }
+
+  /* PAGE 8 — POUPANÇA */
+  #page-8 { background:var(--blush); }
+  .goals-list { margin-top:28px; display:flex; flex-direction:column; gap:14px; }
+  .goal-item {
+    background:var(--white); border-radius:18px; padding:20px 24px;
+    box-shadow:0 2px 14px rgba(224,123,123,0.07);
+    border:1.5px solid rgba(224,123,123,0.08);
+  }
+  .goal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .goal-name { font-size:15px; font-weight:700; color:var(--text); }
+  .goal-badge { font-size:13px; font-weight:800; color:var(--white); background:var(--rose); padding:4px 12px; border-radius:20px; }
+  .progress-track { height:9px; background:var(--rose-light); border-radius:20px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg, var(--rose), var(--rose-dark)); border-radius:20px; }
+  .goal-meta { display:flex; justify-content:space-between; margin-top:9px; font-size:13px; color:var(--muted); font-weight:600; }
+  .goal-meta .saved { color:var(--rose-dark); }
+  .savings-tip {
+    margin-top:20px; background:var(--green-light); border-radius:14px;
+    padding:16px 20px; font-size:14px; color:var(--green-dark); font-weight:600;
+    border-left:3px solid var(--green); line-height:1.6;
+  }
+
+  /* PAGE 9 — DICAS */
+  #page-9 { background:var(--white); }
+  .tips-list { margin-top:32px; display:flex; flex-direction:column; gap:18px; }
+  .tip-item { display:flex; align-items:flex-start; gap:16px; }
+  .tip-marker {
+    flex-shrink:0; width:36px; height:36px; background:var(--blush2);
+    color:var(--rose-dark); border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Playfair Display', serif; font-size:16px; font-weight:700; margin-top:2px;
+  }
+  .tip-content h3 { font-size:15px; font-weight:700; color:var(--text); margin-bottom:3px; }
+  .tip-content p { font-size:14px; color:#9a7070; line-height:1.55; }
+
+  /* PAGE 10 — ENCERRAMENTO */
+  #page-10 { background:var(--text); text-align:center; }
+  #page-10 .section-label { color:var(--rose-light); justify-content:center; }
+  #page-10 .section-label::before { background:var(--rose-light); }
+  .closing-cat { font-size:48px; display:block; margin-bottom:8px; }
+  .closing-quote {
+    font-family:'Playfair Display', serif;
+    font-size:clamp(22px, 4vw, 34px); font-style:italic;
+    color:rgba(255,255,255,0.72); line-height:1.45; max-width:520px; margin:0 auto 28px;
+  }
+  .closing-quote strong { font-style:normal; color:var(--rose-light); }
+  .closing-body { font-size:16px; font-weight:400; color:rgba(255,255,255,0.38); max-width:460px; margin:0 auto; line-height:1.8; }
+  .closing-badge {
+    display:inline-block; margin-top:40px; background:var(--rose);
+    color:var(--white); padding:14px 36px; border-radius:40px;
+    font-size:14px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  }
+
+  /* PAGE 11 — ACESSO */
+  #page-11 { background:var(--rose); text-align:center; }
+  #page-11 .section-label { color:rgba(255,255,255,0.75); justify-content:center; }
+  #page-11 .section-label::before { background:rgba(255,255,255,0.5); }
+  .access-box {
+    margin:32px auto 0; background:var(--white); border-radius:28px;
+    padding:40px 36px; box-shadow:0 12px 48px rgba(0,0,0,0.15); max-width:460px;
+  }
+  .access-cat { font-size:38px; display:block; margin-bottom:10px; }
+  .access-label { font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:14px; }
+  .access-url {
+    display:block; background:var(--blush); border-radius:12px;
+    padding:14px 18px; font-size:13px; color:var(--rose-dark); font-weight:700;
+    word-break:break-all; margin-bottom:22px; text-decoration:none;
+  }
+  .access-url:hover { background:var(--rose-light); }
+  .access-btn {
+    display:inline-block; background:var(--rose); color:var(--white);
+    padding:15px 42px; border-radius:40px; font-size:15px; font-weight:800;
+    text-decoration:none; transition:transform .2s, box-shadow .2s; letter-spacing:.04em;
+  }
+  .access-btn:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(224,123,123,0.4); }
+  .access-note { margin-top:18px; font-size:13px; color:var(--muted); font-weight:600; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(18px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .page-inner > * { animation:fadeUp .55s ease both; }
+  .page-inner > *:nth-child(1) { animation-delay:.08s; }
+  .page-inner > *:nth-child(2) { animation-delay:.18s; }
+  .page-inner > *:nth-child(3) { animation-delay:.28s; }
+  .page-inner > *:nth-child(4) { animation-delay:.38s; }
+  .page-inner > *:nth-child(5) { animation-delay:.46s; }
+
+  @media (max-width:580px) {
+    .pain-grid, .modules-grid, .fields-grid { grid-template-columns:1fr; }
+    .donut-section { grid-template-columns:1fr; }
+    .donut-wrap { width:160px; height:160px; margin:0 auto; }
+    .nav { display:none; }
+    .mockup-row { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <button class="nav-dot active" onclick="goTo(1)"></button>
+  <button class="nav-dot" onclick="goTo(2)"></button>
+  <button class="nav-dot" onclick="goTo(3)"></button>
+  <button class="nav-dot" onclick="goTo(4)"></button>
+  <button class="nav-dot" onclick="goTo(5)"></button>
+  <button class="nav-dot" onclick="goTo(6)"></button>
+  <button class="nav-dot" onclick="goTo(7)"></button>
+  <button class="nav-dot" onclick="goTo(8)"></button>
+  <button class="nav-dot" onclick="goTo(9)"></button>
+  <button class="nav-dot" onclick="goTo(10)"></button>
+  <button class="nav-dot" onclick="goTo(11)"></button>
+</nav>
+
+<!-- 01 CAPA -->
+<section class="page" id="page-1">
+  <div class="capa-bg"></div>
+  <div class="capa-dots"></div>
+  <div class="page-inner" style="text-align:center;">
+    <div class="cat-icon">🐼</div>
+    <div class="capa-tag">Guia Oficial · Edição 1.0</div>
+    <h1 class="capa-title">Minty<br><span>Finance</span></h1>
+    <div class="capa-divider"></div>
+    <p class="capa-subtitle">Organize sua vida financeira com clareza e leveza</p>
+    <p class="capa-footer">Um guia para quem quer ter controle de verdade</p>
+  </div>
+  <span class="page-number" style="color:#d0b0b0;">01</span>
+</section>
+
+<!-- 02 BOAS-VINDAS -->
+<section class="page" id="page-2">
+  <div class="page-inner">
+    <p class="section-label">Boas-vindas</p>
+    <h2 class="section-title">Olá.<br>Que bom ter <em>você</em> aqui.</h2>
+    <p class="body-text">
+      O Minty Finance foi criado para quem quer parar de adivinhar onde o dinheiro foi parar.
+      <br><br>
+      Sem planilhas complicadas. Sem jargão de banco. Só você, seus números — e um sistema que faz sentido.
+      <br><br>
+      Este guia mostra <strong>como usar cada parte do sistema</strong>, do primeiro lançamento à primeira meta alcançada.
+    </p>
+    <div class="highlight-box">
+      O objetivo é simples: sair daqui sabendo exatamente o que fazer para ter controle financeiro real — com leveza.
+    </div>
+  </div>
+  <span class="page-number">02</span>
+</section>
+
+<!-- 03 PROBLEMA -->
+<section class="page" id="page-3">
+  <div class="page-inner">
+    <p class="section-label">O Problema</p>
+    <h2 class="section-title">A maioria não sabe<br>onde o dinheiro <em>vai</em>.</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-emoji">💸</span>
+        <h3>O dinheiro some</h3>
+        <p>Você ganha, você gasta. No fim do mês, zero no saldo — e nenhuma explicação.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">😵</span>
+        <h3>Falta de controle</h3>
+        <p>Sem registro, tudo vira chute. Você acha que gastou pouco, mas os números dizem o contrário.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">📋</span>
+        <h3>Difícil de organizar</h3>
+        <p>Planilhas quebram, apps são complicados. A maioria desiste em poucos dias.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">🎯</span>
+        <h3>Metas que somem</h3>
+        <p>Você quer guardar dinheiro — mas sem acompanhamento, a meta desaparece junto com o salário.</p>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">03</span>
+</section>
+
+<!-- 04 VISÃO -->
+<section class="page" id="page-4">
+  <div class="page-inner">
+    <p class="section-label">O Sistema</p>
+    <h2 class="section-title light">Quatro partes.<br>Uma visão <em>completa</em>.</h2>
+    <div class="modules-grid">
+      <div class="module-card">
+        <div class="module-icon" style="background:rgba(107,207,154,0.15);">📊</div>
+        <h3>Dashboard</h3>
+        <p>Entradas, saídas e saldo total — filtrado por mês, tudo num só olhar.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon" style="background:rgba(110,206,206,0.15);">🍩</div>
+        <h3>Gráfico</h3>
+        <p>Pizza interativa por categoria. Descubra o que pesa mais no seu orçamento.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon" style="background:rgba(224,123,123,0.15);">➕</div>
+        <h3>Lançamentos</h3>
+        <p>Registre entradas e saídas com data, descrição, categoria e valor. Rápido e direto.</p>
+      </div>
+      <div class="module-card">
+        <div class="module-icon" style="background:rgba(244,169,106,0.15);">🎯</div>
+        <h3>Poupança</h3>
+        <p>Crie metas com nome e valor total. Adicione o que guardou e veja o progresso.</p>
+      </div>
+    </div>
+  </div>
+  <span class="page-number" style="color:rgba(255,255,255,0.18);">04</span>
+</section>
+
+<!-- 05 COMO COMEÇAR -->
+<section class="page" id="page-5">
+  <div class="page-inner">
+    <p class="section-label">Primeiros passos</p>
+    <h2 class="section-title">Começar é <em>mais simples</em><br>do que parece.</h2>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Abra o link do sistema</h3>
+          <p>Acesse o Minty Finance pelo navegador. Sem instalação, funciona em qualquer dispositivo.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Faça seu primeiro lançamento</h3>
+          <p>Selecione o tipo (entrada ou saída), preencha os campos e salve. Pronto.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Veja o dashboard atualizar</h3>
+          <p>Entradas, saídas e saldo são calculados automaticamente. O gráfico também.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Crie sua primeira meta de poupança</h3>
+          <p>Dê um nome, defina o valor e comece a registrar o quanto já guardou.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">05</span>
+</section>
+
+<!-- 06 LANÇAMENTOS -->
+<section class="page" id="page-6">
+  <div class="page-inner">
+    <p class="section-label">Lançamentos</p>
+    <h2 class="section-title">Registre tudo<br>em <em>segundos</em>.</h2>
+    <div class="fields-grid">
+      <div class="field-card">
+        <h3>Tipo</h3>
+        <p>Entrada ou Saída. Define se o valor soma ou subtrai do seu saldo.</p>
+      </div>
+      <div class="field-card">
+        <h3>Data</h3>
+        <p>Quando aconteceu. Permite filtrar por mês no dashboard.</p>
+      </div>
+      <div class="field-card">
+        <h3>Descrição</h3>
+        <p>Um nome curto. Ex: "Salário C&amp;A", "Delivery iFood", "Uber".</p>
+      </div>
+      <div class="field-card">
+        <h3>Categoria</h3>
+        <p>Agrupa seus gastos. O gráfico usa isso para mostrar onde vai seu dinheiro.</p>
+      </div>
+    </div>
+    <div class="cat-pills">
+      <span class="cat-pill" style="background:var(--c-salario);">Salário</span>
+      <span class="cat-pill" style="background:var(--c-poupanca);">Poupança</span>
+      <span class="cat-pill" style="background:var(--c-saude);">Saúde</span>
+      <span class="cat-pill" style="background:var(--c-alimentacao);">Alimentação</span>
+      <span class="cat-pill" style="background:var(--c-lazer);">Lazer</span>
+      <span class="cat-pill" style="background:var(--c-transporte); color:#444;">Transporte</span>
+      <span class="cat-pill" style="background:var(--c-educacao);">Educação</span>
+      <span class="cat-pill" style="background:var(--c-investimento);">Investimento</span>
+    </div>
+    <div class="mockup-row">
+      <div class="mockup-field"><span>Data</span><p>2026-04-15</p></div>
+      <div class="mockup-field"><span>Descrição</span><p>Delivery iFood</p></div>
+      <div class="mockup-field"><span>Categoria</span><p>Alimentação</p></div>
+      <div class="mockup-field"><span>Valor</span><p>− R$ 89,90</p></div>
+    </div>
+  </div>
+  <span class="page-number">06</span>
+</section>
+
+<!-- 07 GRÁFICO -->
+<section class="page" id="page-7">
+  <div class="page-inner">
+    <p class="section-label">Gráfico</p>
+    <h2 class="section-title">Seus gastos<br>por <em>categoria</em>.</h2>
+    <div class="donut-section">
+      <div class="donut-wrap">
+        <!-- circ r=35: ≈219.9 | dados reais das screenshots abril -->
+        <svg viewBox="0 0 100 100">
+          <!-- Saúde 140 = 22.3% → 49.0 -->
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--c-saude)"
+            stroke-width="17" stroke-dasharray="49.0 170.9" stroke-dashoffset="0"/>
+          <!-- Alimentação 159.9 = 25.5% → 56.1 | off -49 -->
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--c-alimentacao)"
+            stroke-width="17" stroke-dasharray="56.1 163.8" stroke-dashoffset="-49.0"/>
+          <!-- Lazer 100 = 16% → 35.1 | off -105.1 -->
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--c-lazer)"
+            stroke-width="17" stroke-dasharray="35.1 184.8" stroke-dashoffset="-105.1"/>
+          <!-- Transporte 45 = 7.2% → 15.8 | off -140.2 -->
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--c-transporte)"
+            stroke-width="17" stroke-dasharray="15.8 204.1" stroke-dashoffset="-140.2"/>
+          <!-- Educação 86.9 = 13.9% → 30.5 | off -156 -->
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--c-educacao)"
+            stroke-width="17" stroke-dasharray="30.5 189.4" stroke-dashoffset="-156.0"/>
+          <!-- Investimento 35 = 5.6% → 12.3 | off -186.5 -->
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--c-investimento)"
+            stroke-width="17" stroke-dasharray="12.3 207.6" stroke-dashoffset="-186.5"/>
+          <!-- Outros 60 = 9.6% → 21.1 | off -198.8 -->
+          <circle cx="50" cy="50" r="35" fill="none" stroke="var(--c-outros)"
+            stroke-width="17" stroke-dasharray="21.1 198.8" stroke-dashoffset="-198.8"/>
+        </svg>
+        <div class="donut-center">
+          <span class="total-lbl">Abril</span>
+          <span class="total-val">R$ 626</span>
+        </div>
+      </div>
+      <div class="legend-grid">
+        <div class="legend-row"><div class="legend-dot" style="background:var(--c-saude)"></div>Saúde<span>R$ 140,00</span></div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--c-alimentacao)"></div>Alimentação<span>R$ 159,90</span></div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--c-lazer)"></div>Lazer<span>R$ 100,00</span></div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--c-transporte)"></div>Transporte<span>R$ 45,00</span></div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--c-educacao)"></div>Educação<span>R$ 86,90</span></div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--c-investimento)"></div>Investimento<span>R$ 35,00</span></div>
+        <div class="legend-row"><div class="legend-dot" style="background:var(--c-outros)"></div>Outros<span>R$ 60,00</span></div>
+      </div>
+    </div>
+    <div class="chart-note">
+      O gráfico de pizza mostra o peso de cada categoria nas suas saídas. Passe o dedo por cima de cada fatia para ver o valor exato. Ele atualiza a cada novo lançamento.
+    </div>
+  </div>
+  <span class="page-number">07</span>
+</section>
+
+<!-- 08 POUPANÇA -->
+<section class="page" id="page-8">
+  <div class="page-inner">
+    <p class="section-label">Poupança</p>
+    <h2 class="section-title">Da intenção ao<br><em>progresso real</em>.</h2>
+    <p class="body-text">Crie uma meta, defina o valor total e vá adicionando o quanto já guardou. O sistema mostra o avanço em tempo real.</p>
+    <div class="goals-list">
+      <div class="goal-item">
+        <div class="goal-header">
+          <span class="goal-name">Viagem — Chile</span>
+          <span class="goal-badge">4%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:4%"></div></div>
+        <div class="goal-meta"><span class="saved">R$ 200,00 guardados</span><span>Meta: R$ 5.000,00</span></div>
+      </div>
+      <div class="goal-item">
+        <div class="goal-header">
+          <span class="goal-name">Reserva de emergência</span>
+          <span class="goal-badge">28%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:28%"></div></div>
+        <div class="goal-meta"><span class="saved">R$ 840,00 guardados</span><span>Meta: R$ 3.000,00</span></div>
+      </div>
+    </div>
+    <div class="savings-tip">
+      Para adicionar valor à meta, basta digitar o quanto guardou e clicar em "+ Poupar". O progresso atualiza na hora.
+    </div>
+  </div>
+  <span class="page-number">08</span>
+</section>
+
+<!-- 09 DICAS -->
+<section class="page" id="page-9">
+  <div class="page-inner">
+    <p class="section-label">Dicas práticas</p>
+    <h2 class="section-title">Pequenos hábitos,<br><em>grande diferença</em>.</h2>
+    <div class="tips-list">
+      <div class="tip-item">
+        <div class="tip-marker">1</div>
+        <div class="tip-content">
+          <h3>Registre no mesmo dia</h3>
+          <p>Quanto mais recente o gasto, mais fácil lembrar. Tente fazer isso antes de dormir.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-marker">2</div>
+        <div class="tip-content">
+          <h3>Revise o gráfico toda semana</h3>
+          <p>Cinco minutos olhando as categorias já mudam o jeito que você gasta.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-marker">3</div>
+        <div class="tip-content">
+          <h3>Use sempre as mesmas categorias</h3>
+          <p>Consistência nos nomes torna o gráfico muito mais preciso e útil.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-marker">4</div>
+        <div class="tip-content">
+          <h3>Comece com uma meta pequena</h3>
+          <p>Uma meta de R$ 500 alcançada vale mais do que uma de R$ 5.000 abandonada.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-marker">5</div>
+        <div class="tip-content">
+          <h3>Filtre por mês no dashboard</h3>
+          <p>Use as abas Fevereiro, Março, Abril... para comparar períodos e ver sua evolução.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span class="page-number">09</span>
+</section>
+
+<!-- 10 ENCERRAMENTO -->
+<section class="page" id="page-10">
+  <div class="page-inner" style="text-align:center;">
+    <span class="closing-cat">🐼</span>
+    <p class="section-label" style="justify-content:center;">Encerramento</p>
+    <p class="closing-quote">
+      Controle financeiro não é sobre <strong>perfeição</strong>.<br>
+      É sobre clareza.
+    </p>
+    <p class="closing-body">
+      Agora você tem um sistema simples, visual e funcional para cuidar do seu dinheiro — do jeito que funciona na prática.
+      <br><br>
+      O primeiro passo é só abrir e começar. O resto vem com o tempo.
+    </p>
+    <div class="closing-badge">Bora colocar em prática</div>
+  </div>
+  <span class="page-number" style="color:rgba(255,255,255,0.18);">10</span>
+</section>
+
+<!-- 11 ACESSO -->
+<section class="page" id="page-11">
+  <div class="page-inner">
+    <p class="section-label">Acesso</p>
+    <h2 class="section-title" style="color:var(--white); text-align:center;">Seu Minty Finance<br>está esperando por você.</h2>
+    <div class="access-box">
+      <span class="access-cat">🐼</span>
+      <p class="access-label">Acesse seu sistema</p>
+      <a href="https://brunaluizav1975-star.github.io/minty-fiance/" target="_blank" class="access-url">
+        brunaluizav1975-star.github.io/minty-fiance/
+      </a>
+      <a href="https://brunaluizav1975-star.github.io/minty-fiance/" target="_blank" class="access-btn">
+        Acessar agora
+      </a>
+      <p class="access-note">Funciona no celular, tablet e computador.</p>
+    </div>
+  </div>
+  <span class="page-number" style="color:rgba(255,255,255,0.3);">11</span>
+</section>
+
+<script>
+  function goTo(n) {
+    document.getElementById('page-'+n).scrollIntoView({behavior:'smooth'});
+  }
+  const pages = document.querySelectorAll('.page');
+  const dots  = document.querySelectorAll('.nav-dot');
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const i = parseInt(e.target.id.split('-')[1]) - 1;
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[i]) dots[i].classList.add('active');
+      }
+    });
+  }, {threshold:0.5}).observe && pages.forEach(p =>
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const i = parseInt(e.target.id.split('-')[1]) - 1;
+          dots.forEach(d => d.classList.remove('active'));
+          if (dots[i]) dots[i].classList.add('active');
+        }
+      });
+    }, {threshold:0.5}).observe(p)
+  );
+</script>
+</body>
+</html>
